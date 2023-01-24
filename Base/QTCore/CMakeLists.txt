@@ -39,9 +39,8 @@ include(${ITK_USE_FILE})
 # qRestAPI
 #
 if(Slicer_BUILD_EXTENSIONMANAGER_SUPPORT OR Slicer_BUILD_APPLICATIONUPDATE_SUPPORT)
-  find_package(qRestAPI REQUIRED)
-  include(${qRestAPI_USE_FILE})
-endif()
+ find_package(qRestAPI REQUIRED)
+ endif()
 
 #
 # CTKAppLauncherLib
@@ -60,6 +59,7 @@ set(KIT_include_directories
   ${MRMLDisplayableManager_INCLUDE_DIRS}
   ${ModuleDescriptionParser_INCLUDE_DIRS}
   ${MRMLCLI_INCLUDE_DIRS}
+  ${qRestAPI_INCLUDE_DIRS}
   )
 
 # Source files
