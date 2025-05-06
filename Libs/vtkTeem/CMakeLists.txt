@@ -41,8 +41,8 @@ if(${Teem_VERSION_MAJOR}.${Teem_VERSION_MINOR}.${Teem_VERSION_PATCH} VERSION_LES
 endif()
 include(${Teem_USE_FILE})
 
-# XXX Teem 1.11.0 or Teem >= 4168 - This variable won't be needed anymore.
-#     See https://sourceforge.net/p/teem/code/4168/
+# Teem r7265 (Slicer fork) exports the 'teem' imported target via
+# TeemLibraryDepends.cmake, so the plain library name resolves correctly.
 set(Teem_LIBRARIES teem)
 
 # --------------------------------------------------------------------------
