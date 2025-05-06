@@ -619,6 +619,7 @@ set(Slicer_VTK_COMPONENTS
   FiltersParallel
   GUISupportQtSQL
   IOExport
+  IOExportGL2PS
   IOImage
   IOLegacy
   IOPLY

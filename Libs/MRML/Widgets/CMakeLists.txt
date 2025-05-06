@@ -363,6 +363,7 @@ set_target_properties(${lib_name} PROPERTIES
 set(MRMLWidgets_LIBRARIES
   ${QT_LIBRARIES}
   ${CTK_LIBRARIES}
+  VTK::IOExportGL2PS
   MRMLLogic
   MRMLDisplayableManager
   VTK::RenderingQt
