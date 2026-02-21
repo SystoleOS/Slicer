@@ -99,12 +99,17 @@ set(${KIT}_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
   qSlicerTerminologiesModuleWidgets
   MRMLCore
-  vtkSlicerVolumesModuleLogic
   )
 if(Slicer_BUILD_CLI_SUPPORT)
   list(APPEND ${KIT}_TARGET_LIBRARIES
     MRMLCLI
   )
+endif()
+# vtkSlicerVolumesModuleLogic is only needed at runtime (Volumes plugin loaded
+# dynamically); no SubjectHierarchy Widgets source includes Volumes headers.
+# In standalone builds Volumes is not yet available, so skip the link dep.
+if(Slicer_SUPERBUILD)
+  list(APPEND ${KIT}_TARGET_LIBRARIES vtkSlicerVolumesModuleLogic)
 endif()
 
 #-----------------------------------------------------------------------------
