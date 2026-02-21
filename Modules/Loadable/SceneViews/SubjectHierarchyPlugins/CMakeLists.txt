@@ -30,8 +30,14 @@ set(${KIT}_RESOURCES
 set(${KIT}_TARGET_LIBRARIES
   vtkSlicerSubjectHierarchyModuleLogic
   qSlicerSubjectHierarchyModuleWidgets
+  MRMLCore
   ${QT_LIBRARIES}
-  )
+)
+
+set(${KIT}_LINK_DIRECTORIES
+  ${Slicer_LIB_DIR}
+  ${EXTRA_MODULE_LIB_DIRS}
+)
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleQtLibrary(
@@ -45,4 +51,5 @@ SlicerMacroBuildModuleQtLibrary(
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   RESOURCES ${${KIT}_RESOURCES}
   WRAP_PYTHONQT
+  LINK_DIRECTORIES ${${KIT}_LINK_DIRECTORIES}
   )
