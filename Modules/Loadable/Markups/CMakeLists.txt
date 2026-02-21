@@ -54,6 +54,7 @@ set(MODULE_INCLUDE_DIRECTORIES
   ${qSlicerColorsModuleWidgets_INCLUDE_DIRS}
   ${vtkSlicerColorsModuleMRML_INCLUDE_DIRS}
   ${vtkSlicerColorsModuleLogic_INCLUDE_DIRS}
+  ${vtkSlicerAnnotationsModuleLogic_INCLUDE_DIRS}
   )
 
 set(MODULE_SRCS
