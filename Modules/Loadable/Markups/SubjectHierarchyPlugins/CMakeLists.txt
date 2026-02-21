@@ -43,6 +43,7 @@ set(${KIT}_TARGET_LIBRARIES
   MRMLLogic
   MRMLCore
   MRMLDisplayableManager
+  vtkSegmentationCore
   )
 
 #-----------------------------------------------------------------------------
