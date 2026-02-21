@@ -39,6 +39,7 @@ set(${KIT}_TARGET_LIBRARIES
   qSlicerSubjectHierarchyModuleWidgets
   vtkSlicerSubjectHierarchyModuleLogic
   qSlicerTerminologiesModuleWidgets
+  vtkSlicerTerminologiesModuleLogic
   qMRMLWidgets
   MRMLLogic
   MRMLCore
