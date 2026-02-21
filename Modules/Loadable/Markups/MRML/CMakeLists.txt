@@ -10,6 +10,7 @@ set(${KIT}_INCLUDE_DIRECTORIES
   ${RapidJSON_INCLUDE_DIR}
   ${vtkSlicer${MODULE_NAME}ModuleVTKWidgets_SOURCE_DIR}
   ${vtkSlicer${MODULE_NAME}ModuleVTKWidgets_BINARY_DIR}
+  ${vtkSlicerAnnotationsModuleMRML_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
