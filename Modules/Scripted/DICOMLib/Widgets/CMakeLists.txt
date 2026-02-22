@@ -7,6 +7,8 @@ set(${KIT}_EXPORT_DIRECTIVE "Q_SLICER_MODULE_${MODULE_NAME_UPPER}_WIDGETS_EXPORT
 set(${KIT}_INCLUDE_DIRECTORIES
   ${qSlicerSubjectHierarchyModuleWidgets_INCLUDE_DIRS}
   ${vtkSlicerDICOMLibModuleLogic_INCLUDE_DIRS}
+  ${vtkSlicerSubjectHierarchyModuleLogic_INCLUDE_DIRS}
+  ${DCMTK_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
@@ -38,7 +40,9 @@ set(${KIT}_RESOURCES
 #-----------------------------------------------------------------------------
 set(${KIT}_TARGET_LIBRARIES
   qSlicerSubjectHierarchyModuleWidgets
+  vtkSlicerSubjectHierarchyModuleLogic
   vtkSlicerDICOMLibModuleLogic
+  CTKDICOMCore
   MRMLCore
   MRMLLogic
   ${QT_LIBRARIES}
@@ -55,6 +59,7 @@ SlicerMacroBuildModuleWidgets(
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   RESOURCES ${${KIT}_RESOURCES}
   WRAP_PYTHONQT
+  LINK_DIRECTORIES ${EXTRA_MODULE_LIB_DIRS}
   )
 
 #-----------------------------------------------------------------------------
