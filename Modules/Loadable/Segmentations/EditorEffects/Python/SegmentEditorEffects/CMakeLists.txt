@@ -32,11 +32,16 @@ set(SegmentEditorEffects_PYTHON_RESOURCES
   Resources/Icons/Threshold.png
   )
 
+# Ensure the destination directory exists at configure time so that
+# ctkMacroCompilePythonScript's get_filename_component(... REALPATH) call
+# can resolve the path correctly (realpath() requires existing dirs on Linux).
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/${Slicer_QTSCRIPTEDMODULES_LIB_DIR}/SegmentEditorEffects")
+
 ctkMacroCompilePythonScript(
   TARGET_NAME SegmentEditorEffects
   SCRIPTS "${SegmentEditorEffects_PYTHON_SCRIPTS}"
   RESOURCES "${SegmentEditorEffects_PYTHON_RESOURCES}"
-  DESTINATION_DIR ${Slicer_BINARY_DIR}/${Slicer_QTSCRIPTEDMODULES_LIB_DIR}/SegmentEditorEffects
+  DESTINATION_DIR ${CMAKE_BINARY_DIR}/${Slicer_QTSCRIPTEDMODULES_LIB_DIR}/SegmentEditorEffects
   INSTALL_DIR ${Slicer_INSTALL_QTSCRIPTEDMODULES_LIB_DIR}/SegmentEditorEffects
   NO_INSTALL_SUBDIR
   )
