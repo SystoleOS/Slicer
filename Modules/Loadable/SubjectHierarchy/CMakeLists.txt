@@ -57,6 +57,12 @@ set(MODULE_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
   qSlicer${MODULE_NAME}ModuleWidgets
   )
+if(Slicer_USE_PYTHONQT)
+  # qSlicerSubjectHierarchyModule calls ctkAbstractPythonManager::executeString()
+  # directly; link CTKScriptingPythonCore so the symbol is available in standalone
+  # (install-tree) builds where transitive deps from Slicer core are not propagated.
+  list(APPEND MODULE_TARGET_LIBRARIES CTKScriptingPythonCore)
+endif()
 
 set(MODULE_RESOURCES
   Resources/qSlicer${MODULE_NAME}Module.qrc
