@@ -151,6 +151,38 @@ double qSlicerTransformsReader::canLoadFileConfidence(const QString& fileName)co
         // this does not look like a transform file.
       }
     }
+    else if (upperCaseFileName.endsWith(".NRRD") || upperCaseFileName.endsWith(".NHDR"))
+    {
+      // Use lower than default confidence value unless the NRRD header indicates a vector/displacement field.
+      // Scalar volumes (e.g. MRI, CT) are far more common in .nrrd files than grid transforms, so without
+      // a positive indicator we defer to the Volumes reader (which also handles .nrrd at 0.55).
+      confidence = 0.4;
+      QFile file(fileName);
+      if (file.open(QIODevice::ReadOnly | QIODevice::Text))
+      {
+        int lineCount = 0;
+        while (!file.atEnd() && lineCount < 40)
+        {
+          QString line = QString::fromUtf8(file.readLine()).trimmed();
+          if (line.isEmpty())
+          {
+            break; // blank line = end of NRRD header
+          }
+          // "kinds: vector domain domain domain" or "kinds: 3-vector domain domain domain"
+          // indicates a displacement vector field stored in NRRD format.
+          if (line.startsWith("kinds:") || line.startsWith("kind:"))
+          {
+            if (line.contains("vector", Qt::CaseInsensitive))
+            {
+              confidence = 0.6;
+            }
+            break;
+          }
+          lineCount++;
+        }
+        file.close();
+      }
+    }
   }
   return confidence;
 }
