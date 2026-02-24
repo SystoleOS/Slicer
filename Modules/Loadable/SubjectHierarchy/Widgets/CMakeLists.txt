@@ -113,6 +113,13 @@ if(Slicer_SUPERBUILD)
   list(APPEND ${KIT}_TARGET_LIBRARIES vtkSlicerVolumesModuleLogic)
 endif()
 
+# qSlicerSubjectHierarchyScriptedPlugin calls the Python C API directly;
+# link Python3 explicitly so the symbols are available in standalone builds
+# where transitive Python deps from Slicer core libraries are not present.
+if(Slicer_USE_PYTHONQT AND TARGET Python3::Python)
+  list(APPEND ${KIT}_TARGET_LIBRARIES Python3::Python)
+endif()
+
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleWidgets(
   NAME ${KIT}
