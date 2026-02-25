@@ -298,8 +298,10 @@ void qSlicerWelcomeModuleWidget::setup()
     QObject::connect(d->CheckForUpdatesNowButton, SIGNAL(clicked()),
       this, SLOT(checkForUpdates()));
 
+#ifdef Slicer_BUILD_EXTENSIONMANAGER_SUPPORT
     QObject::connect(d->ExtensionUpdatesStatusButton, SIGNAL(clicked()),
       qSlicerApplication::application(), SLOT(openExtensionsManagerDialog()));
+#endif
   }
 
   this->Superclass::setup();
