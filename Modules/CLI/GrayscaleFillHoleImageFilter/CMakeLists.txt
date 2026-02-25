@@ -1,3 +1,17 @@
+cmake_minimum_required(VERSION 3.16.3...3.19.7 FATAL_ERROR)
+project(GrayscaleFillHoleImageFilter)
+set(CMAKE_CXX_STANDARD "17")
+
+# Prevent ITKConfig.cmake from loading VTK-dependent modules (ITKVtkGlue,
+# ITKVTK) when itk-slicer was built with Module_ITKVtkGlue=ON.  Without
+# this guard, find_package(ITK) triggers find_package(VTK) -> Qt5 search.
+# Pre-setting these guards makes itk_module_load / _itk_module_config_recurse
+# skip the VTK-dependent modules without invoking find_package(VTK).
+set(_ITK_ITKVtkGlue_USED 1)
+set(_ITK_ITKVTK_USED 1)
+set(ITKVtkGlue_LOADED TRUE)
+set(ITKVTK_LOADED TRUE)
+
 
 #-----------------------------------------------------------------------------
 set(MODULE_NAME GrayscaleFillHoleImageFilter)
