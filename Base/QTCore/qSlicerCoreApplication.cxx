@@ -381,6 +381,31 @@ void qSlicerCoreApplicationPrivate::init()
     }
   }
 
+  // When running inside a Guix shell, also add the merged profile's
+  // qt-loadable-modules directory so that built-in module .so files are
+  // found even if SLICER_ADDITIONAL_MODULE_PATHS covers only extension paths.
+  {
+  QByteArray guixEnv = qgetenv("GUIX_ENVIRONMENT");
+  if (!guixEnv.isEmpty())
+    {
+    QString guixMods = QString::fromLocal8Bit(guixEnv)
+      + QStringLiteral("/lib/Slicer-")
+      + QString::number(Slicer_VERSION_MAJOR)
+      + QStringLiteral(".") + QString::number(Slicer_VERSION_MINOR)
+      + QStringLiteral("/qt-loadable-modules");
+    if (QDir(guixMods).exists())
+      {
+      QStringList newPaths;
+      newPaths.prepend(guixMods);
+      QString existing = this->Environment.value("LD_LIBRARY_PATH");
+      if (!existing.isEmpty())
+        newPaths << existing.split(QLatin1Char(':'));
+      newPaths.removeDuplicates();
+      q->setEnvironmentVariable("LD_LIBRARY_PATH", newPaths.join(QLatin1Char(':')));
+      }
+    }
+  }
+
   // Build PYTHONPATH for the Guix profile layout:
   //   1. CTK_LIBRARY_DIR     — CTKWidgetsPythonQt*.so and other CTK PythonQt
   //                            extension modules (installed to lib/, no subdir).
@@ -410,6 +435,11 @@ void qSlicerCoreApplicationPrivate::init()
     q->setEnvironmentVariable("PYTHONPATH", paths.join(QLatin1Char(':')));
     }
   }
+
+  // Direct pip to install to ~/.local so slicer.util.pip_install works
+  // from an immutable Guix store.  Equivalent to passing --user to pip.
+  if (qgetenv("PIP_USER").isEmpty())
+    q->setEnvironmentVariable("PIP_USER", "1");
 
 #ifdef Slicer_USE_PYTHONQT_WITH_OPENSSL
   if (!QSslSocket::supportsSsl())
