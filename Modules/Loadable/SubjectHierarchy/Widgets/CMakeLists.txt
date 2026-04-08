@@ -7,6 +7,7 @@ set(${KIT}_EXPORT_DIRECTIVE "Q_SLICER_MODULE_${MODULE_NAME_UPPER}_WIDGETS_EXPORT
 set(${KIT}_INCLUDE_DIRECTORIES
   ${vtkSlicerSubjectHierarchyModuleLogic_INCLUDE_DIRS}
   ${qSlicerTerminologiesModuleWidgets_INCLUDE_DIRS}
+  ${vtkSlicerTerminologiesModuleLogic_INCLUDE_DIRS}
   ${MRMLCore_INCLUDE_DIRS}
   ${MRMLCLI_INCLUDE_DIRS}
   )
@@ -68,10 +69,23 @@ set_source_files_properties( qSlicerSubjectHierarchyAbstractPlugin.h WRAP_EXCLUD
 set(${KIT}_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
   qSlicerTerminologiesModuleWidgets
+  vtkSlicerTerminologiesModuleLogic
   MRMLCore
-  vtkSlicerVolumesModuleLogic
   MRMLCLI
   )
+# vtkSlicerVolumesModuleLogic is only needed at runtime (Volumes plugin loaded
+# dynamically); no SubjectHierarchy Widgets source includes Volumes headers.
+# In standalone builds Volumes is not yet available, so skip the link dep.
+if(Slicer_SUPERBUILD)
+  list(APPEND ${KIT}_TARGET_LIBRARIES vtkSlicerVolumesModuleLogic)
+endif()
+
+# qSlicerSubjectHierarchyScriptedPlugin calls the Python C API directly;
+# link Python3 explicitly so the symbols are available in standalone builds
+# where transitive Python deps from Slicer core libraries are not present.
+if(Slicer_USE_PYTHONQT AND TARGET Python3::Python)
+  list(APPEND ${KIT}_TARGET_LIBRARIES Python3::Python)
+endif()
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleWidgets(
