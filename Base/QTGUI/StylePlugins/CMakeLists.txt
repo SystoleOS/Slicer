@@ -11,6 +11,9 @@ set(${KIT}_EXPORT "Q_SLICER_STYLES_PLUGINS_EXPORT")
 # Source files
 set(${KIT}_SRCS
   qSlicerStylePlugin.cxx
+  )
+
+set(${KIT}_MOC_SRCS
   qSlicerStylePlugin.h
   )
 
@@ -23,5 +26,6 @@ ctkMacroBuildQtStylesPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Core-Base"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS ${${KIT}_MOC_SRCS}
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )
