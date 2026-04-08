@@ -11,19 +11,22 @@ set(${KIT}_EXPORT "Q_SLICER_DESIGNER_PLUGINS_EXPORT")
 # Source files
 set(${KIT}_SRCS
   qSlicerQTGUIAbstractPlugin.cxx
-  qSlicerQTGUIAbstractPlugin.h
   qSlicerQTGUIPlugins.cxx
-  qSlicerQTGUIPlugins.h
 
   qSlicerDirectoryListViewPlugin.cxx
-  qSlicerDirectoryListViewPlugin.h
   qSlicerModulePanelPlugin.cxx
-  qSlicerModulePanelPlugin.h
   qSlicerModulesListViewPlugin.cxx
-  qSlicerModulesListViewPlugin.h
   qSlicerMouseModeToolBarPlugin.cxx
-  qSlicerMouseModeToolBarPlugin.h
   qSlicerWidgetPlugin.cxx
+  )
+
+set(${KIT}_MOC_SRCS
+  qSlicerQTGUIAbstractPlugin.h
+  qSlicerQTGUIPlugins.h
+  qSlicerDirectoryListViewPlugin.h
+  qSlicerModulePanelPlugin.h
+  qSlicerModulesListViewPlugin.h
+  qSlicerMouseModeToolBarPlugin.h
   qSlicerWidgetPlugin.h
   )
 
@@ -37,5 +40,6 @@ ctkMacroBuildQtDesignerPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Core-Base"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS ${${KIT}_MOC_SRCS}
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )

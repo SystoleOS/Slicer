@@ -11,11 +11,14 @@ set(${KIT}_EXPORT "Q_SLICER_BASE_QTCLI_PLUGINS_EXPORT")
 # Source files
 set(${KIT}_SRCS
   qSlicerQTCLIAbstractPlugin.cxx
-  qSlicerQTCLIAbstractPlugin.h
   qSlicerQTCLIPlugins.cxx
-  qSlicerQTCLIPlugins.h
 
   qSlicerCLIProgressBarPlugin.cxx
+  )
+
+set(${KIT}_MOC_SRCS
+  qSlicerQTCLIAbstractPlugin.h
+  qSlicerQTCLIPlugins.h
   qSlicerCLIProgressBarPlugin.h
   )
 
@@ -28,5 +31,6 @@ ctkMacroBuildQtDesignerPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Core-Base"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS ${${KIT}_MOC_SRCS}
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )
