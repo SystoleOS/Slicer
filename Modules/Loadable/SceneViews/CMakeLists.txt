@@ -61,6 +61,7 @@ set(MODULE_RESOURCES
   )
 
 set(MODULE_TARGET_LIBRARIES
+  qSlicerBaseQTApp
   qSlicerBaseQTCore
   qMRMLWidgets
   vtkSlicer${MODULE_NAME}ModuleLogic
