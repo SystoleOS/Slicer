@@ -7,12 +7,15 @@ set(${KIT}_SRCS
   qSlicerColorsModuleWidgetsAbstractPlugin.cxx
   qSlicerColorsModuleWidgetsAbstractPlugin.h
   qSlicerColorsModuleWidgetsPlugin.cxx
-  qSlicerColorsModuleWidgetsPlugin.h
   qMRMLColorLegendDisplayNodeWidgetPlugin.cxx
-  qMRMLColorLegendDisplayNodeWidgetPlugin.h
   qMRMLColorListViewPlugin.cxx
-  qMRMLColorListViewPlugin.h
   qMRMLColorTableViewPlugin.cxx
+  )
+
+set(${KIT}_MOC_SRCS
+  qSlicerColorsModuleWidgetsPlugin.h
+  qMRMLColorLegendDisplayNodeWidgetPlugin.h
+  qMRMLColorListViewPlugin.h
   qMRMLColorTableViewPlugin.h
   )
 
@@ -26,5 +29,6 @@ ctkMacroBuildQtDesignerPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Module-${MODULE_NAME}"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS ${${KIT}_MOC_SRCS}
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )
