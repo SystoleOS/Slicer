@@ -310,7 +310,8 @@ ctkMacroBuildQtIconEnginesPlugin(
   NAME qSlicerIconEnginePlugin
   EXPORT_DIRECTIVE "Q_SLICER_BASE_QTGUI_ICON_ENGINE_EXPORT"
   FOLDER "Core-Base"
-  SRCS qSlicerIconEnginePlugin.cxx qSlicerIconEnginePlugin.h
+  SRCS qSlicerIconEnginePlugin.cxx
+  MOC_SRCS qSlicerIconEnginePlugin.h
   TARGET_LIBRARIES ${QT_LIBRARIES} ${CTK_LIBRARIES}
   )
 
