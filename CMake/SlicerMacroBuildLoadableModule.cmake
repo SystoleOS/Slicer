@@ -250,7 +250,10 @@ macro(slicerMacroBuildLoadableModule)
   if(Slicer_GUI_LIBRARY)
     set(_slicer_gui_lib ${Slicer_GUI_LIBRARY})
   else()
-    set(_slicer_gui_lib qSlicerBaseQTCore qSlicerBaseQTGUI)
+    # qMRMLWidgets must also be listed explicitly: qMRMLNodeComboBox and other
+    # symbols are not resolved transitively through qSlicerBaseQTGUI with
+    # --as-needed active.
+    set(_slicer_gui_lib qSlicerBaseQTCore qSlicerBaseQTGUI qMRMLWidgets)
   endif()
 
   # Loadable modules are Qt-based and always need Qt5::Widgets, Qt5::Xml, and
