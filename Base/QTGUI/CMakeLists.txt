@@ -275,7 +275,6 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
 endif()
 if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   set(ui_headers
-    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerWebWidget.h"
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsViewsPanel.h"
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsUserInformationPanel.h"
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsStylesPanel.h"
@@ -293,6 +292,10 @@ if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerDataDialog.h"
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerActionsDialog.h"
     "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerNodeWriterOptionsWidget.h")
+  if(Slicer_BUILD_WEBENGINE_SUPPORT)
+    list(APPEND ui_headers
+      "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerWebWidget.h")
+  endif()
   install(
     FILES ${ui_headers}
     DESTINATION ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME} COMPONENT Development)
