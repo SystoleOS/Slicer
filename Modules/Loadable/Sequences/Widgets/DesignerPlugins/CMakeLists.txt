@@ -29,5 +29,12 @@ ctkMacroBuildQtDesignerPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Module-${MODULE_NAME}"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS
+    qSlicer${MODULE_NAME}ModuleWidgetsAbstractPlugin.h
+    qSlicer${MODULE_NAME}ModuleWidgetsPlugin.h
+    qMRMLSequenceBrowserPlayWidgetPlugin.h
+    qMRMLSequenceBrowserSeekWidgetPlugin.h
+    qMRMLSequenceBrowserToolBarPlugin.h
+    qMRMLSequenceEditWidgetPlugin.h
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )
