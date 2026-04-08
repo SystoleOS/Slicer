@@ -113,6 +113,7 @@ macro(SlicerMacroBuildModuleLogic)
       MRMLDisplayableManager
       )
   endif()
+  endif() # Slicer_BUILD_CLI_SUPPORT
 
   if(NOT DEFINED MODULELOGIC_FOLDER AND DEFINED MODULE_NAME)
     set(MODULELOGIC_FOLDER "Module-${MODULE_NAME}")
