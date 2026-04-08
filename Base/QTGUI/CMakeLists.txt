@@ -275,24 +275,24 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
 endif()
 if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   set(ui_headers
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerWebWidget.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsViewsPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsUserInformationPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsStylesPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsModulesPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsInternationalizationPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsGeneralPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsDeveloperPanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSettingsCachePanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerSaveDataDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerNodeWriterOptionsWidget.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerModulePanel.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerModuleFinderDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerModelsDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerExportNodeDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerDataDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerActionsDialog.h"
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerNodeWriterOptionsWidget.h")
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerWebWidget.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsViewsPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsUserInformationPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsStylesPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsModulesPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsInternationalizationPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsGeneralPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsDeveloperPanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSettingsCachePanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerSaveDataDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerNodeWriterOptionsWidget.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerModulePanel.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerModuleFinderDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerModelsDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerExportNodeDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerDataDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerActionsDialog.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTGUI_autogen/include/ui_qSlicerNodeWriterOptionsWidget.h")
   install(
     FILES ${ui_headers}
     DESTINATION ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME} COMPONENT Development)
