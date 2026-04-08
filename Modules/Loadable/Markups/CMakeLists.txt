@@ -80,6 +80,7 @@ set(MODULE_TARGET_LIBRARIES
   qSlicerColorsModuleWidgets
   vtkSlicerColorsModuleLogic
   vtkSlicerColorsModuleMRML
+  CTKScriptingPythonCore
   )
 
 set(MODULE_RESOURCES

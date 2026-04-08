@@ -32,5 +32,14 @@ ctkMacroBuildQtDesignerPlugin(
   EXPORT_DIRECTIVE ${${KIT}_EXPORT}
   FOLDER "Module-${MODULE_NAME}"
   SRCS ${${KIT}_SRCS}
+  MOC_SRCS
+    qSlicer${MODULE_NAME}ModuleWidgetsAbstractPlugin.h
+    qSlicer${MODULE_NAME}ModuleWidgetsPlugin.h
+    qMRML${MODULE_NAME}DisplayNodeWidgetPlugin.h
+    qMRML${MODULE_NAME}FiducialProjectionPropertyWidgetPlugin.h
+    qMRML${MODULE_NAME}InteractionHandleWidgetPlugin.h
+    qMRML${MODULE_NAME}ROIWidgetPlugin.h
+    qSlicer${MODULE_NAME}PlaceWidgetPlugin.h
+    qSlicerSimpleMarkupsWidgetPlugin.h
   TARGET_LIBRARIES ${${KIT}_TARGET_LIBRARIES}
   )
