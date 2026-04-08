@@ -13,6 +13,8 @@ set(${KIT}_SRCS
   )
 
 set(${KIT}_TARGET_LIBRARIES
+  VTK::RenderingAnnotation
+  VTK::RenderingCore
   )
 
 #-----------------------------------------------------------------------------
