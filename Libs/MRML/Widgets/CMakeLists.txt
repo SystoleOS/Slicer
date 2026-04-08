@@ -313,7 +313,7 @@ if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   foreach(_ui_src ${MRMLWidgets_UI_SRCS})
     get_filename_component(_ui_name "${_ui_src}" NAME_WE)
     install(FILES
-      "${CMAKE_CURRENT_BINARY_DIR}/ui_${_ui_name}.h"
+      "${CMAKE_CURRENT_BINARY_DIR}/qMRMLWidgets_autogen/include/ui_${_ui_name}.h"
       DESTINATION include/${PROJECT_NAME} COMPONENT Development)
   endforeach()
 endif()
