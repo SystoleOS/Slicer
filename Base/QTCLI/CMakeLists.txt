@@ -113,7 +113,7 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
 endif()
 if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   set(ui_headers
-    "${CMAKE_CURRENT_BINARY_DIR}/ui_qSlicerCLIModuleWidget.h")
+    "${CMAKE_CURRENT_BINARY_DIR}/qSlicerBaseQTCLI_autogen/include/ui_qSlicerCLIModuleWidget.h")
   install(
     FILES ${ui_headers}
     DESTINATION ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME} COMPONENT Development)
