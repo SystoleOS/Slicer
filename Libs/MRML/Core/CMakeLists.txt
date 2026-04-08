@@ -359,7 +359,7 @@ set(libs
   ${VTK_LIBRARIES}
   VTK::IOInfovis
   ${LibArchive_LIBRARY}
-  RapidJSON
+  rapidjson
   )
 if(MRML_USE_vtkTeem)
   list(APPEND libs vtkTeem)
