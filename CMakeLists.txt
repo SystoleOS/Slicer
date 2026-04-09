@@ -1163,7 +1163,7 @@ add_subdirectory(Libs)
 add_subdirectory(Base)
 add_subdirectory(Resources)
 add_subdirectory(Utilities/Scripts)
-if(Slicer_BUILD_EXTENSIONMANAGER_SUPPORT)
+if(Slicer_USE_PYTHONQT)
   add_subdirectory(Utilities/Scripts/SlicerWizard)
 endif()
 
