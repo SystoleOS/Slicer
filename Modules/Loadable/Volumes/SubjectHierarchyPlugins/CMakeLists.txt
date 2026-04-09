@@ -39,6 +39,7 @@ set(${KIT}_TARGET_LIBRARIES
   qMRMLWidgets
   MRMLLogic
   MRMLCore
+  vtkSlicerVolumesModuleLogic
   )
 
 #-----------------------------------------------------------------------------
