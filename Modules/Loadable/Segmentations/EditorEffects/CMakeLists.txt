@@ -60,6 +60,12 @@ set(${KIT}_TARGET_LIBRARIES
   MRMLCore
   qSlicerBaseQTGUI # required for access to qSlicerApplication singletons
   )
+if(Slicer_USE_PYTHONQT AND TARGET Python3::Python)
+  # qSlicerSegmentEditorScriptedEffect.cxx (and siblings) call the Python C API
+  # directly; link Python3 explicitly so the symbols are available in standalone
+  # (install-tree) builds where transitive Python deps are not propagated.
+  list(APPEND ${KIT}_TARGET_LIBRARIES Python3::Python)
+endif()
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleQtLibrary(
