@@ -10,7 +10,10 @@ from requests.auth import HTTPBasicAuth
 import ctk
 import qt
 
-import dicomweb_client
+try:
+    import dicomweb_client
+except ImportError:
+    dicomweb_client = None
 import slicer
 
 from DICOMLib.DICOMUtils import getGlobalDICOMAuth
@@ -725,7 +728,7 @@ class DICOMSender:
         raise UserWarning(userMsg)
 
     def _sendOneFileWithDICOMWeb(
-        self, file: str, client: dicomweb_client.DICOMwebClient,
+        self, file: str, client,
     ) -> None:
         """
         Do the actual work of transmitting one DICOM file to a remote server
