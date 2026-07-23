@@ -95,7 +95,7 @@ if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
     "${CMAKE_CURRENT_SOURCE_DIR}/vtkSlicerCLIExecution.h"
     )
   install(
-    FILES ${headers} ${CMAKE_CURRENT_BINARY_DIR}/${configure_header_file}
+    FILES ${headers} ${CMAKE_CURRENT_BINARY_DIR}/vtkSlicerBaseLogicExport.h
     DESTINATION include/${PROJECT_NAME} COMPONENT Development)
 endif()
 
