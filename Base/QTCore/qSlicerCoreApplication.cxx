@@ -349,6 +349,39 @@ void qSlicerCoreApplicationPrivate::initializeEnvironmentFromLauncher()
     q->setEnvironmentVariable(key, value);
   }
 
+#ifdef Slicer_USE_PYTHONQT
+  // Modules and extensions installed separately from Slicer and listed in the
+  // SLICER_ADDITIONAL_MODULE_PATHS environment variable (see
+  // qSlicerCoreCommandOptions::additionalModulePaths()) provide Python modules
+  // too.  As for installed extensions (see
+  // qSlicerExtensionsManagerModelPrivate::extensionPythonPaths()), their module
+  // directories and the Python directory of their loadable modules are added
+  // to the Python path.
+  {
+    QStringList pythonPaths;
+    const QString modulePaths = qEnvironmentVariable("SLICER_ADDITIONAL_MODULE_PATHS");
+    for (const QString& modulePath : modulePaths.split(QDir::listSeparator(), Qt::SkipEmptyParts))
+    {
+      pythonPaths << modulePath;
+      const QString modulePythonPath = modulePath + "/Python";
+      if (QDir(modulePythonPath).exists())
+      {
+        pythonPaths << modulePythonPath;
+      }
+    }
+    if (!pythonPaths.isEmpty())
+    {
+      const QString pythonPath = this->Environment.value("PYTHONPATH");
+      if (!pythonPath.isEmpty())
+      {
+        pythonPaths << pythonPath.split(QDir::listSeparator(), Qt::SkipEmptyParts);
+      }
+      pythonPaths.removeDuplicates();
+      q->setEnvironmentVariable("PYTHONPATH", pythonPaths.join(QDir::listSeparator()));
+    }
+  }
+#endif
+
 #ifdef Slicer_USE_PYTHONQT_WITH_OPENSSL
   if (!QSslSocket::supportsSsl())
   {
