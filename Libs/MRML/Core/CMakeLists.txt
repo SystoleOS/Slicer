@@ -90,6 +90,8 @@ endif()
 #
 if(NOT Slicer_BUILD_vtkAddon)
   find_package(vtkAddon REQUIRED)
+  set(SlicerBlockImportvtkAddon_GLOBAL ON)
+  include(${Slicer_CMAKE_DIR}/SlicerBlockImportvtkAddon.cmake)
 endif()
 
 #
