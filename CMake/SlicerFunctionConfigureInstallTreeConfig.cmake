@@ -134,8 +134,58 @@ endforeach()
 list(APPEND Slicer_Libs_INCLUDE_DIRS \${vtkAddon_INCLUDE_DIRS})
 list(REMOVE_DUPLICATES Slicer_Libs_INCLUDE_DIRS)
 set(Slicer_Base_INCLUDE_DIRS \${Slicer_Libs_INCLUDE_DIRS})
-unset(_slicer_lib)
-unset(_slicer_lib_include_dirs)")
+
+# Modules and extensions installed separately from Slicer, in this
+# installation or under any CMAKE_PREFIX_PATH prefix, install their CMake
+# package into the cmake directory of the Slicer library directory (see
+# SlicerFunctionInstallProjectPackage.cmake).  Make them findable with
+# find_package(<name>), as extensions do for EXTENSION_DEPENDS.
+set(_slicer_prefixes \"\${Slicer_INSTALL_CONFIG_PREFIX}\" \${CMAKE_PREFIX_PATH})
+if(DEFINED ENV{CMAKE_PREFIX_PATH})
+  string(REPLACE \":\" \";\" _slicer_env_prefixes \"\$ENV{CMAKE_PREFIX_PATH}\")
+  list(APPEND _slicer_prefixes \${_slicer_env_prefixes})
+endif()
+set(Slicer_PACKAGES_DIRS)
+foreach(_slicer_prefix IN LISTS _slicer_prefixes)
+  if(IS_DIRECTORY \"\${_slicer_prefix}/${_install_LIB}/cmake\")
+    list(APPEND Slicer_PACKAGES_DIRS \"\${_slicer_prefix}/${_install_LIB}/cmake\")
+  endif()
+endforeach()
+list(REMOVE_DUPLICATES Slicer_PACKAGES_DIRS)
+list(APPEND CMAKE_PREFIX_PATH \${Slicer_PACKAGES_DIRS})
+
+# Modules requested as components, e.g. find_package(Slicer COMPONENTS Markups):
+# the package of a module built on its own is named SlicerModule<Module>.
+set(_slicer_components \${Slicer_FIND_COMPONENTS})
+list(REMOVE_ITEM _slicer_components ConfigurePrerequisites)
+foreach(_slicer_component IN LISTS _slicer_components)
+  find_package(SlicerModule\${_slicer_component} QUIET)
+  set(Slicer_\${_slicer_component}_FOUND \${SlicerModule\${_slicer_component}_FOUND})
+  if(Slicer_FIND_REQUIRED_\${_slicer_component} AND NOT Slicer_\${_slicer_component}_FOUND)
+    message(FATAL_ERROR \"Slicer module \${_slicer_component} not found: no SlicerModule\${_slicer_component}Config.cmake in \${Slicer_PACKAGES_DIRS}\")
+  endif()
+endforeach()
+
+# Projects that do not request the modules they use as components get all
+# installed modules and extensions, as all the modules of a build tree are
+# available to the projects built against it.
+if(NOT _slicer_components)
+  foreach(_slicer_dir IN LISTS Slicer_PACKAGES_DIRS)
+    file(GLOB _slicer_configs \"\${_slicer_dir}/*/*Config.cmake\")
+    foreach(_slicer_config IN LISTS _slicer_configs)
+      get_filename_component(_slicer_package \"\${_slicer_config}\" NAME)
+      string(REGEX REPLACE \"Config\\\\.cmake$\" \"\" _slicer_package \"\${_slicer_package}\")
+      # Not the project being configured, should it also be installed.
+      if(NOT _slicer_package STREQUAL PROJECT_NAME)
+        find_package(\${_slicer_package} QUIET)
+      endif()
+    endforeach()
+  endforeach()
+endif()
+foreach(_slicer_var IN ITEMS prefix prefixes env_prefixes components component dir configs config package)
+  unset(_slicer_\${_slicer_var})
+endforeach()
+unset(_slicer_var)")
 
   configure_file(
     ${Slicer_SOURCE_DIR}/CMake/SlicerConfig.cmake.in
