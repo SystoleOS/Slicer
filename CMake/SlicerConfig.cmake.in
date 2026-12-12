@@ -541,6 +541,16 @@ endforeach()
 include(${Slicer_CMAKE_DIR}/SlicerBlockFindQtAndCheckVersion.cmake)
 
 # --------------------------------------------------------------------------
+# vtkAddon, whose imported target the Slicer libraries link to
+if(NOT TARGET vtkAddon)
+  if(NOT vtkAddon_DIR)
+    set(vtkAddon_DIR "${vtkAddon_CMAKE_DIR}")
+  endif()
+  find_package(vtkAddon REQUIRED)
+  include(${Slicer_CMAKE_DIR}/SlicerBlockImportvtkAddon.cmake)
+endif()
+
 if(EXISTS "@Slicer_TARGETS_FILE@" AND NOT TARGET SlicerBaseLogic)
   include("@Slicer_TARGETS_FILE@")
 endif()
+@Slicer_CONFIG_INCLUDE_DIRS_FROM_TARGETS_CODE@
