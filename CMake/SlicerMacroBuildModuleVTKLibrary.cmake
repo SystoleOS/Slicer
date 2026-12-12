@@ -144,17 +144,6 @@ macro(SlicerMacroBuildModuleVTKLibrary)
   # --------------------------------------------------------------------------
   # Install library
   # --------------------------------------------------------------------------
-  if(NOT MY_NO_INSTALL)
-    install(TARGETS ${lib_name}
-      RUNTIME DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_BIN_DIR} COMPONENT RuntimeLibraries
-      LIBRARY DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT RuntimeLibraries
-      ARCHIVE DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT Development
-      )
-  endif()
-
-  # --------------------------------------------------------------------------
-  # Install headers
-  # --------------------------------------------------------------------------
   if(DEFINED Slicer_INSTALL_DEVELOPMENT)
     if(NOT DEFINED ${MODULEVTKLIBRARY_NAME}_DEVELOPMENT_INSTALL)
       set(${MODULEVTKLIBRARY_NAME}_DEVELOPMENT_INSTALL ${Slicer_INSTALL_DEVELOPMENT})
@@ -164,6 +153,29 @@ macro(SlicerMacroBuildModuleVTKLibrary)
       set(${MODULEVTKLIBRARY_NAME}_DEVELOPMENT_INSTALL OFF)
     endif()
   endif()
+
+  if(NOT MY_NO_INSTALL)
+    # Add the library to the export set installed for projects using it, see
+    # Slicer_INSTALL_EXPORT_NAME.  With development files, it carries the
+    # directory its headers are installed to.
+    set(_install_includes_args)
+    if(${MODULEVTKLIBRARY_NAME}_DEVELOPMENT_INSTALL)
+      set(_install_includes_args
+        INCLUDES DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR}/${MODULEVTKLIBRARY_NAME})
+    endif()
+    install(TARGETS ${lib_name}
+      EXPORT ${Slicer_INSTALL_EXPORT_NAME}
+      RUNTIME DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_BIN_DIR} COMPONENT RuntimeLibraries
+      LIBRARY DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT RuntimeLibraries
+      ARCHIVE DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT Development
+      ${_install_includes_args}
+      )
+    set_property(GLOBAL APPEND PROPERTY Slicer_INSTALL_EXPORTED_TARGETS ${lib_name})
+  endif()
+
+  # --------------------------------------------------------------------------
+  # Install headers
+  # --------------------------------------------------------------------------
 
   if(NOT MY_NO_INSTALL AND ${MODULEVTKLIBRARY_NAME}_DEVELOPMENT_INSTALL)
     file(GLOB headers "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
