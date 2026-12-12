@@ -1417,9 +1417,10 @@ if(NOT Slicer_INSTALL_NO_DEVELOPMENT)
     COMPONENT Development
     )
 
+  # SlicerConfig.cmake for the install tree is configured and installed by
+  # the last configure step, see CMake/SlicerGenerateSlicerConfig.cmake.
   install(FILES
     ${Slicer_BINARY_DIR}/UseSlicer.cmake
-    ${Slicer_BINARY_DIR}/SlicerConfig.cmake
     ${Slicer_BINARY_DIR}/SlicerConfigVersion.cmake
     DESTINATION ${Slicer_INSTALL_LIB_DIR}
     COMPONENT Development

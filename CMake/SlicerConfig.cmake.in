@@ -3,7 +3,9 @@
 #
 # This file is configured by Slicer and used by UseSlicer.cmake module
 # to load Slicer's settings for an external project. External projects
-# can use these setting to build new modules against a Slicer build tree.
+# can use these setting to build new modules against a Slicer build tree
+# or, if Slicer was installed with Slicer_INSTALL_DEVELOPMENT, against a
+# Slicer installation.
 #
 #
 
@@ -81,6 +83,7 @@ if(Slicer_SOURCE_DIR)
 endif()
 
 # --------------------------------------------------------------------------
+@Slicer_CONFIG_INSTALL_PREFIX_CODE@
 set(Slicer_CMAKE_DIR "@Slicer_CMAKE_DIR@")
 set(Slicer_EXTENSIONS_CMAKE_DIR "@Slicer_EXTENSIONS_CMAKE_DIR@")
 set(vtkAddon_CMAKE_DIR "@vtkAddon_CMAKE_DIR@")
