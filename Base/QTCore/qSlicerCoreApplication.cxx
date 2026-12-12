@@ -871,6 +871,10 @@ QString qSlicerCoreApplicationPrivate::defaultExtensionsInstallPathForMacOSX() c
 //-----------------------------------------------------------------------------
 bool qSlicerCoreApplicationPrivate::isUsingLauncher() const
 {
+#ifndef Slicer_USE_CTKAPPLAUNCHER
+  // Built without a launcher: the application is started directly.
+  return false;
+#else
   Q_Q(const qSlicerCoreApplication);
   if (!q->isInstalled())
   {
@@ -884,6 +888,7 @@ bool qSlicerCoreApplicationPrivate::isUsingLauncher() const
     return true;
 #endif
   }
+#endif
 }
 
 //-----------------------------------------------------------------------------
