@@ -27,7 +27,7 @@
 function(slicer_configure_install_tree_config output_file)
 
   # Installed directories, relative to the installation prefix.
-  foreach(_dir IN ITEMS LIB SHARE INCLUDE)
+  foreach(_dir IN ITEMS BIN LIB SHARE INCLUDE)
     string(REGEX REPLACE "^\\./" "" _install_${_dir} "${Slicer_INSTALL_${_dir}_DIR}")
   endforeach()
   set(_install_cmake "${_install_LIB}/CMake")
@@ -73,13 +73,17 @@ get_filename_component(Slicer_INSTALL_CONFIG_PREFIX \"\${CMAKE_CURRENT_LIST_DIR}
   set(Slicer_ExternalData_OBJECT_STORES "")
 
   # A launcher is installed at the root of the installation, if any.
+  # Without a launcher, tests of projects start the application itself, which
+  # sets up its own environment, and run other executables with SLICER_HOME
+  # set, so that those creating an application set up the same environment.
   if(Slicer_USE_CTKAPPLAUNCHER)
     set(Slicer_LAUNCHER_EXECUTABLE_CONFIG
       "${_prefix}/${Slicer_MAIN_PROJECT_APPLICATION_NAME}${CMAKE_EXECUTABLE_SUFFIX}")
     set(Slicer_LAUNCH_COMMAND_CONFIG "${Slicer_LAUNCHER_EXECUTABLE_CONFIG};--launch")
   else()
-    set(Slicer_LAUNCHER_EXECUTABLE_CONFIG "")
-    set(Slicer_LAUNCH_COMMAND_CONFIG "")
+    set(Slicer_LAUNCHER_EXECUTABLE_CONFIG
+      "${_prefix}/${_install_BIN}/${Slicer_MAIN_PROJECT_APPLICATION_NAME}${CMAKE_EXECUTABLE_SUFFIX}")
+    set(Slicer_LAUNCH_COMMAND_CONFIG "\${CMAKE_COMMAND};-E;env;SLICER_HOME=${_prefix}")
   endif()
 
   # The compilers Slicer was built with are not required to build against an

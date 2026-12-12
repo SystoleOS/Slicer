@@ -861,8 +861,16 @@ if(Slicer_SUPERBUILD)
 else()
   set(_slicer_dir ${Slicer_BINARY_DIR})
 endif()
-set(Slicer_LAUNCHER_EXECUTABLE ${_slicer_dir}/${Slicer_MAIN_PROJECT_APPLICATION_NAME}${CMAKE_EXECUTABLE_SUFFIX})
-set(Slicer_LAUNCH_COMMAND ${Slicer_LAUNCHER_EXECUTABLE} --launch)
+if(Slicer_USE_CTKAPPLAUNCHER)
+  set(Slicer_LAUNCHER_EXECUTABLE ${_slicer_dir}/${Slicer_MAIN_PROJECT_APPLICATION_NAME}${CMAKE_EXECUTABLE_SUFFIX})
+  set(Slicer_LAUNCH_COMMAND ${Slicer_LAUNCHER_EXECUTABLE} --launch)
+else()
+  # Without a launcher, tests start the application itself, which sets up its
+  # own environment, and run other executables with SLICER_HOME set, so that
+  # those creating an application set up the same environment.
+  set(Slicer_LAUNCHER_EXECUTABLE ${_slicer_dir}/${Slicer_BIN_DIR}/${Slicer_MAIN_PROJECT_APPLICATION_NAME}${CMAKE_EXECUTABLE_SUFFIX})
+  set(Slicer_LAUNCH_COMMAND ${CMAKE_COMMAND} -E env SLICER_HOME=${_slicer_dir})
+endif()
 
 #-----------------------------------------------------------------------------
 # ExternalData Object Stores configuration
