@@ -22,6 +22,8 @@
 # SlicerMacroBuildModuleQtLibrary
 #
 
+include(SlicerFunctionInstallUiHeaders)
+
 macro(SlicerMacroBuildModuleQtLibrary)
   set(options
     WRAP_PYTHONQT
@@ -245,6 +247,7 @@ macro(SlicerMacroBuildModuleQtLibrary)
       ${dynamicHeaders}
       DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR}/${MODULEQTLIBRARY_NAME} COMPONENT Development
       )
+    slicer_install_ui_headers(${lib_name} ${Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR}/${MODULEQTLIBRARY_NAME})
   endif()
 
   # --------------------------------------------------------------------------

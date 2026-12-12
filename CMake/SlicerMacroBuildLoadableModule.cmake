@@ -18,6 +18,8 @@
 #
 ################################################################################
 
+include(SlicerFunctionInstallUiHeaders)
+
 macro(slicerMacroBuildLoadableModule)
   set(options
     NO_INSTALL
@@ -303,6 +305,7 @@ macro(slicerMacroBuildLoadableModule)
       ${dynamicHeaders}
       DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR}/${LOADABLEMODULE_NAME} COMPONENT Development
       )
+    slicer_install_ui_headers(${lib_name} ${Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR}/${LOADABLEMODULE_NAME})
   endif()
 
   if(BUILD_TESTING AND LOADABLEMODULE_WITH_GENERIC_TESTS)

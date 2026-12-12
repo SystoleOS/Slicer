@@ -312,6 +312,8 @@ if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   install(
     FILES ${headers}
     DESTINATION include/${PROJECT_NAME} COMPONENT Development)
+  include(SlicerFunctionInstallUiHeaders)
+  slicer_install_ui_headers(${PROJECT_NAME} include/${PROJECT_NAME})
 endif()
 
   # --------------------------------------------------------------------------
