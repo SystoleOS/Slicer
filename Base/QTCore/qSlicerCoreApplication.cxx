@@ -26,6 +26,7 @@
 // Qt includes
 #include <QDebug>
 #include <QDir>
+#include <QFileInfo>
 #include <QLocale>
 #include <QMessageBox>
 #include <QTimer>
@@ -349,6 +350,20 @@ void qSlicerCoreApplicationPrivate::initializeEnvironmentFromLauncher()
   }
 
 #ifdef Slicer_USE_PYTHONQT
+  // Python packages installed by the user (pip install --user, see
+  // slicer.packaging.pip_install) go to a directory of this version of the
+  // application next to its other user files, not to the user directory
+  // shared by every Python installation of the system (~/.local on Linux),
+  // whose packages may have been built for another Python.  Python adds it to
+  // its path, unless disabled with PYTHONNOUSERSITE.
+  if (!this->Environment.contains("PYTHONUSERBASE"))
+  {
+    const QString userBase = QFileInfo(q->slicerRevisionUserSettingsFilePath())
+                               .dir()
+                               .filePath(QString("%1-%2.%3-python").arg(q->applicationName()).arg(Slicer_VERSION_MAJOR).arg(Slicer_VERSION_MINOR));
+    q->setEnvironmentVariable("PYTHONUSERBASE", userBase);
+  }
+
   // Modules and extensions installed separately from Slicer and listed in the
   // SLICER_ADDITIONAL_MODULE_PATHS environment variable (see
   // qSlicerCoreCommandOptions::additionalModulePaths()) provide Python modules

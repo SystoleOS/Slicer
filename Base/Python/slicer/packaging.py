@@ -20,6 +20,7 @@ from __future__ import annotations
 import importlib
 import importlib.metadata
 import logging
+import os
 import shlex
 import slicer.util
 import sys
@@ -937,6 +938,19 @@ def _pip_install_with_skips_busy_cursor(
         qt.QApplication.restoreOverrideCursor()
 
 
+def _installs_to_user_site() -> bool:
+    """Whether packages are installed in the user site packages directory.
+
+    That is the case when the site packages directory of Slicer's Python is
+    not writable, e.g. when Slicer is installed by a package manager, and user
+    site packages are enabled (see PYTHONUSERBASE set by the application).
+    """
+    import site
+    import sysconfig
+
+    return bool(site.ENABLE_USER_SITE) and not os.access(sysconfig.get_paths()["purelib"], os.W_OK)
+
+
 def _build_pip_args(
     requirements: str | list[str],
     constraints: str | Path | None = None,
@@ -958,6 +972,15 @@ def _build_pip_args(
 
     if no_deps:
         args.append("--no-deps")
+
+    if _installs_to_user_site():
+        args.append("--user")
+        # Python adds the user site packages directory to its path at startup
+        # only if it exists: add it now, for packages installed for the first
+        # time to be importable without restarting.
+        import site
+
+        site.addsitedir(site.getusersitepackages())
 
     if constraints is not None:
         args.extend(["-c", str(constraints)])
