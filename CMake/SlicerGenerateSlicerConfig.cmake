@@ -249,3 +249,18 @@ set(Slicer_TARGETS_FILE "${Slicer_BINARY_DIR}/SlicerTargets.cmake")
 configure_file(
   ${Slicer_SOURCE_DIR}/CMake/SlicerConfig.cmake.in
   ${Slicer_BINARY_DIR}/SlicerConfig.cmake @ONLY)
+
+#-----------------------------------------------------------------------------
+# Configure SlicerConfig.cmake for the install tree.
+#
+# The same template as for the build tree, with every value that points into
+# the source or build tree replaced by its installed location.  Installed
+# locations are written relative to the installed SlicerConfig.cmake, so the
+# installation can be relocated.  Include directories of the installed
+# libraries come from their imported targets (see SlicerTargets.cmake).
+#-----------------------------------------------------------------------------
+if(NOT Slicer_INSTALL_NO_DEVELOPMENT)
+  include(${Slicer_SOURCE_DIR}/CMake/SlicerFunctionConfigureInstallTreeConfig.cmake)
+  slicer_configure_install_tree_config(
+    "${Slicer_BINARY_DIR}/CMakeFiles/SlicerInstallTree/SlicerConfig.cmake")
+endif()
