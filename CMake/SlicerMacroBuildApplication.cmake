@@ -942,6 +942,22 @@ macro(slicerMacroBuildApplication)
         set_target_properties(${SLICERAPP_APPLICATION_NAME}UpdateLauncherIcon PROPERTIES FOLDER ${SLICERAPP_FOLDER})
       endif()
 
+    else()
+      # Without a launcher, the application sets up its own environment at
+      # startup from the same settings, read from the file the launcher would
+      # use (see qSlicerCoreApplication::launcherSettingsFilePath()).
+      include(SlicerBlockCTKAppLauncherSettings)
+      include(SlicerFunctionWriteEnvironmentSettings)
+      slicer_write_environment_settings(
+        ${CMAKE_BINARY_DIR}/${Slicer_BIN_DIR}/${SLICERAPP_APPLICATION_NAME}LauncherSettings.ini BUILD)
+      slicer_write_environment_settings(
+        ${CMAKE_BINARY_DIR}/${Slicer_BIN_DIR}/${SLICERAPP_APPLICATION_NAME}LauncherSettingsToInstall.ini INSTALLED)
+      install(
+        FILES ${CMAKE_BINARY_DIR}/${Slicer_BIN_DIR}/${SLICERAPP_APPLICATION_NAME}LauncherSettingsToInstall.ini
+        DESTINATION ${Slicer_INSTALL_BIN_DIR}
+        RENAME ${SLICERAPP_APPLICATION_NAME}LauncherSettings.ini
+        COMPONENT Runtime
+        )
     endif()
   endif()
 
