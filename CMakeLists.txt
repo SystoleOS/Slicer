@@ -592,6 +592,7 @@ include(SlicerBlockCXXRequiredFlags)
 # Slicer directories
 #-----------------------------------------------------------------------------
 include(SlicerDirectories)
+include(SlicerBlockInstallRPath)
 
 # SlicerExecutionModel output directories
 if(Slicer_SUPERBUILD)
