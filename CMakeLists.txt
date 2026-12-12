@@ -469,6 +469,14 @@ set(Slicer_VTK_MINIMUM_SUPPORTED_VERSION "9.4")
 option(Slicer_INSTALL_DEVELOPMENT "Install Slicer extension development files." OFF)
 mark_as_advanced(Slicer_INSTALL_DEVELOPMENT)
 
+# Installed libraries are added to this export set.  With development
+# files, it is installed as SlicerTargets.cmake next to SlicerConfig.cmake
+# so that projects built against an installed Slicer link to imported
+# targets carrying their include directories, as against a build tree.
+if(NOT DEFINED Slicer_INSTALL_EXPORT_NAME)
+  set(Slicer_INSTALL_EXPORT_NAME SlicerTargets)
+endif()
+
 if(NOT Slicer_INSTALL_DEVELOPMENT)
   set(Slicer_INSTALL_NO_DEVELOPMENT 1)
 else()
@@ -1397,6 +1405,16 @@ if(NOT Slicer_INSTALL_NO_DEVELOPMENT)
   install(
     FILES ${cmake_files}
     DESTINATION ${Slicer_INSTALL_LIB_DIR}/CMake COMPONENT Development
+    )
+
+  # A normalized destination: the installed file computes the installation
+  # prefix by removing one directory per destination component, and the
+  # leading "./" of Slicer_INSTALL_LIB_DIR would count as one.
+  string(REGEX REPLACE "^\\./" "" _slicer_targets_destination "${Slicer_INSTALL_LIB_DIR}")
+  install(EXPORT ${Slicer_INSTALL_EXPORT_NAME}
+    FILE SlicerTargets.cmake
+    DESTINATION ${_slicer_targets_destination}
+    COMPONENT Development
     )
 
   install(FILES
