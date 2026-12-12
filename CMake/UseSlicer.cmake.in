@@ -243,6 +243,27 @@ include(ExternalProjectDependencyForPython)
 include(ExternalProjectGenerateProjectDescription)
 include(SlicerInitializeBuildType)
 include(SlicerMacroBuildCLI)
+
+# --------------------------------------------------------------------------
+# Installed CMake package of this project
+# --------------------------------------------------------------------------
+# The module macros add the installed libraries of the project (an extension,
+# or a module built on its own) to an export set.  At the end of the
+# configuration of the top-level directory, the project is installed as the
+# CMake package ${EXTENSION_NAME}, see SlicerFunctionInstallProjectPackage.cmake,
+# so that other modules and extensions can be built against it once it is
+# installed, as against the build tree of an extension.
+if(NOT DEFINED Slicer_INSTALL_EXPORT_NAME)
+  set(Slicer_INSTALL_EXPORT_NAME "${EXTENSION_NAME}Targets")
+endif()
+include(SlicerFunctionInstallProjectPackage)
+get_property(_slicer_package_deferred GLOBAL PROPERTY _Slicer_INSTALL_PROJECT_PACKAGE_DEFERRED)
+if(NOT _slicer_package_deferred)
+  set_property(GLOBAL PROPERTY _Slicer_INSTALL_PROJECT_PACKAGE_DEFERRED TRUE)
+  cmake_language(DEFER DIRECTORY "${CMAKE_SOURCE_DIR}"
+    CALL slicer_install_project_package "${EXTENSION_NAME}" "${Slicer_INSTALL_EXPORT_NAME}")
+endif()
+unset(_slicer_package_deferred)
 include(SlicerMacroBuildModuleQtLibrary)
 include(SlicerMacroBuildModuleVTKLibrary)
 include(SlicerMacroPythonWrapModuleVTKLibrary)
