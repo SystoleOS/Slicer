@@ -243,6 +243,7 @@ include(ExternalProjectDependencyForPython)
 include(ExternalProjectGenerateProjectDescription)
 include(SlicerInitializeBuildType)
 include(SlicerMacroBuildCLI)
+include(SlicerBlockInstallRPath)
 
 # Targets that do not set their own output directory, such as the Qt designer
 # plugins built by ctkMacroBuildQtDesignerPlugin (written to
