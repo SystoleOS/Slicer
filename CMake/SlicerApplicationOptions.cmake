@@ -272,9 +272,9 @@ endforeach()
 # are always written in the the user profile, which is useful if application
 # home directory is read-only.
 #
-# Since Python packages are always installed in the application home directory,
-# it is recommended to install the application in a writeable directory and
-# enable Slicer_STORE_SETTINGS_IN_APPLICATION_HOME_DIR.
+# Python packages are installed in the application home directory if it is
+# writable, otherwise in a Python user directory of the application next to
+# the revision-specific settings, which follows this option too.
 #
 option(Slicer_STORE_SETTINGS_IN_APPLICATION_HOME_DIR "Store all settings in the application home directory (makes the application portable)" ON)
 mark_as_superbuild(Slicer_STORE_SETTINGS_IN_APPLICATION_HOME_DIR:BOOL)

@@ -4455,6 +4455,14 @@ def executePythonModule(
         # therefore shutil.which will be able to find it.
         pythonSlicerExecutablePath = shutil.which("PythonSlicer")
         if not pythonSlicerExecutablePath:
+            # Without a launcher (Slicer_USE_CTKAPPLAUNCHER=OFF) there is no
+            # PythonSlicer: the environment of the application is already set
+            # up in this process, so run the interpreter Slicer uses with it.
+            import sysconfig
+
+            pythonSlicerExecutablePath = shutil.which(
+                "python3", path=sysconfig.get_config_var("BINDIR"))
+        if not pythonSlicerExecutablePath:
             raise RuntimeError("PythonSlicer executable not found")
     except ImportError:
         # Running from console
