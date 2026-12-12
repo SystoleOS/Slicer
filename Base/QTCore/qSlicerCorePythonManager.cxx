@@ -50,9 +50,10 @@ qSlicerCorePythonManager::qSlicerCorePythonManager(QObject* _parent)
 
   config.parse_argv = 0;
 
-  // If it applies, disable import of user site packages
-  QString noUserSite = qgetenv("PYTHONNOUSERSITE");
-  config.user_site_directory = noUserSite.toInt(); // disable user site packages
+  // Add the user site packages directory to the Python path, unless disabled
+  // by setting PYTHONNOUSERSITE (as the Python interpreter does).
+  const bool noUserSite = !qEnvironmentVariableIsEmpty("PYTHONNOUSERSITE");
+  config.user_site_directory = noUserSite ? 0 : 1;
 
   status = PyConfig_SetString(&config, &config.program_name, L"Slicer");
   if (PyStatus_Exception(status))
