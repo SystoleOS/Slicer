@@ -52,6 +52,8 @@
 #                           library named <NAME>PythonQt will be built.
 #
 
+include(SlicerFunctionInstallUiHeaders)
+
 macro(SlicerMacroBuildBaseQtLibrary)
   set(options
     WRAP_PYTHONQT
@@ -262,6 +264,7 @@ macro(SlicerMacroBuildBaseQtLibrary)
       ${dynamicHeaders}
       DESTINATION ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME} COMPONENT Development
       )
+    slicer_install_ui_headers(${lib_name} ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME})
   endif()
 
   # --------------------------------------------------------------------------
