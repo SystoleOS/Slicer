@@ -1743,14 +1743,18 @@ QString qSlicerCoreApplication::launcherExecutableFilePath() const
 QString qSlicerCoreApplication::launcherSettingsFilePath() const
 {
   QString appName = this->applicationName().replace("-tmp", "");
-  if (this->isInstalled())
+  QString settingsDir = this->isInstalled() ? this->slicerHome() + "/" Slicer_BIN_DIR : this->slicerHome();
+  QString filePath = settingsDir + "/" + appName + "LauncherSettings.ini";
+#ifndef Slicer_USE_CTKAPPLAUNCHER
+  // Without a launcher, other executables creating an application, such as
+  // test drivers started with SLICER_HOME set, set up the environment of the
+  // main application.
+  if (!QFile::exists(filePath))
   {
-    return this->slicerHome() + "/" Slicer_BIN_DIR "/" + appName + "LauncherSettings.ini";
+    filePath = settingsDir + "/" Slicer_MAIN_PROJECT_APPLICATION_NAME "LauncherSettings.ini";
   }
-  else
-  {
-    return this->slicerHome() + "/" + appName + "LauncherSettings.ini";
-  }
+#endif
+  return filePath;
 }
 
 //-----------------------------------------------------------------------------
