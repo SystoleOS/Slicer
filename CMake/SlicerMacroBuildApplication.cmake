@@ -460,8 +460,11 @@ macro(slicerMacroBuildApplication)
     set(${SLICERAPP_TARGET_NAME_VAR} ${slicerapp_target})
   endif()
 
+  # The launcher takes the name of the application; the executable it starts
+  # is named <application>App-real.  Without a launcher, as on macOS, the
+  # executable is the application.
   set(executable_name ${SLICERAPP_APPLICATION_NAME})
-  if(NOT APPLE)
+  if(NOT APPLE AND Slicer_USE_CTKAPPLAUNCHER)
     set(executable_name ${executable_name}App-real)
   endif()
   message(STATUS "Setting ${SLICERAPP_APPLICATION_NAME} executable name to '${executable_name}${CMAKE_EXECUTABLE_SUFFIX}'")
