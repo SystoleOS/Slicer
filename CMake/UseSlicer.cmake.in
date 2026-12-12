@@ -244,6 +244,14 @@ include(ExternalProjectGenerateProjectDescription)
 include(SlicerInitializeBuildType)
 include(SlicerMacroBuildCLI)
 
+# Targets that do not set their own output directory, such as the Qt designer
+# plugins built by ctkMacroBuildQtDesignerPlugin (written to
+# ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}/designer), are written next to the
+# libraries of the modules, as in the Slicer build tree, instead of "/".
+if(NOT CMAKE_LIBRARY_OUTPUT_DIRECTORY)
+  set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${Slicer_QTLOADABLEMODULES_LIB_DIR}")
+endif()
+
 # --------------------------------------------------------------------------
 # Installed CMake package of this project
 # --------------------------------------------------------------------------
