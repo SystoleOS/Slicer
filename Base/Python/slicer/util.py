@@ -1106,8 +1106,9 @@ def loadFiberBundle(filename, returnNode=False):
         if app.moduleManager().module(moduleName) is None:
             errorMessage += f"\n- {moduleName} module: Not loaded."
 
-        if app.applicationName == "Slicer":
-            # Check if the extension is installed
+        # Check if the extension is installed, if Slicer is built with
+        # extensions manager support
+        if app.applicationName == "Slicer" and hasattr(app, "extensionsManagerModel"):
             em = app.extensionsManagerModel()
             if not em.isExtensionInstalled(extensionName):
                 errorMessage += (

@@ -1394,6 +1394,9 @@ void qSlicerMainWindow::setupMenuActions()
 #else
   d->ViewExtensionsManagerAction->setVisible(false);
   d->WindowToolBarsMenu->removeAction(d->ViewExtensionsManagerAction);
+  // The toolbar holding the extensions manager action then only holds other
+  // dialogs (e.g. the Python console).
+  d->DialogToolBar->setWindowTitle(qSlicerMainWindow::tr("Dialogs"));
 #endif
 
 #ifdef Slicer_USE_QtTesting

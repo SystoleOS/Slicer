@@ -290,7 +290,24 @@ void qSlicerWelcomeModuleWidget::setup()
 
     QObject::connect(d->CheckForUpdatesNowButton, SIGNAL(clicked()), this, SLOT(checkForUpdates()));
 
-    QObject::connect(d->ExtensionUpdatesStatusButton, SIGNAL(clicked()), qSlicerApplication::application(), SLOT(openExtensionsManagerDialog()));
+#ifdef Slicer_BUILD_EXTENSIONMANAGER_SUPPORT
+    if (extensionUpdatesEnabled)
+    {
+      QObject::connect(d->ExtensionUpdatesStatusButton, SIGNAL(clicked()), qSlicerApplication::application(), SLOT(openExtensionsManagerDialog()));
+    }
+#endif
+  }
+
+  // Only show the status of the kinds of updates that are checked.
+  if (!extensionUpdatesEnabled)
+  {
+    d->label_5->hide();
+    d->ExtensionUpdatesStatusButton->hide();
+  }
+  if (!applicationUpdatesEnabled)
+  {
+    d->label_4->hide();
+    d->ApplicationUpdateStatusButton->hide();
   }
 
   this->Superclass::setup();
