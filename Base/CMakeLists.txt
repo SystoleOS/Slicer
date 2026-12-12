@@ -7,6 +7,12 @@ include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}/QTCore
   )
 
+# Like the libraries in Libs/, install development files of the non-Qt base
+# libraries when Slicer's development files are installed.
+foreach(_base_lib IN ITEMS SlicerBaseLogic SlicerBaseCLI)
+  set(${_base_lib}_INSTALL_NO_DEVELOPMENT ${Slicer_INSTALL_NO_DEVELOPMENT})
+endforeach()
+
 add_subdirectory(Logic)
 add_subdirectory(QTCore)
 add_subdirectory(QTGUI)
