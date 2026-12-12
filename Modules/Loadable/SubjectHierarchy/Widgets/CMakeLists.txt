@@ -69,7 +69,6 @@ set(${KIT}_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
   qSlicerTerminologiesModuleWidgets
   MRMLCore
-  vtkSlicerVolumesModuleLogic
   MRMLCLI
   )
 
