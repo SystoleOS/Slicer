@@ -143,10 +143,13 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_LIB_DIR)
 endif()
 
 install(TARGETS ${lib_name}
+  EXPORT ${Slicer_INSTALL_EXPORT_NAME}
   RUNTIME DESTINATION ${${PROJECT_NAME}_INSTALL_BIN_DIR} COMPONENT RuntimeLibraries
   LIBRARY DESTINATION ${${PROJECT_NAME}_INSTALL_LIB_DIR} COMPONENT RuntimeLibraries
   ARCHIVE DESTINATION ${${PROJECT_NAME}_INSTALL_LIB_DIR} COMPONENT Development
+  INCLUDES DESTINATION include/${PROJECT_NAME} ${Slicer_INSTALL_INCLUDE_DIR}
   )
+set_property(GLOBAL APPEND PROPERTY Slicer_INSTALL_EXPORTED_TARGETS ${lib_name})
 
 # --------------------------------------------------------------------------
 # Set INCLUDE_DIRS variable

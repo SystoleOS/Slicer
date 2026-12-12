@@ -242,10 +242,13 @@ macro(SlicerMacroBuildBaseQtLibrary)
   # Install library
   #-----------------------------------------------------------------------------
   install(TARGETS ${lib_name}
+    EXPORT ${Slicer_INSTALL_EXPORT_NAME}
     RUNTIME DESTINATION ${Slicer_INSTALL_BIN_DIR} COMPONENT RuntimeLibraries
     LIBRARY DESTINATION ${Slicer_INSTALL_LIB_DIR} COMPONENT RuntimeLibraries
     ARCHIVE DESTINATION ${Slicer_INSTALL_LIB_DIR} COMPONENT Development
+    INCLUDES DESTINATION ${Slicer_INSTALL_INCLUDE_DIR}/${PROJECT_NAME} ${Slicer_INSTALL_INCLUDE_DIR}
   )
+  set_property(GLOBAL APPEND PROPERTY Slicer_INSTALL_EXPORTED_TARGETS ${lib_name})
 
   # --------------------------------------------------------------------------
   # Install headers
