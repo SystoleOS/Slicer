@@ -179,6 +179,16 @@ QStringList qSlicerCoreCommandOptions::additionalModulePaths() const
   }
   // handle rest of pathS
   allAdditionalModulePaths.append(d->ParsedArgs.value("additional-module-paths").toStringList());
+
+  // Paths listed in the SLICER_ADDITIONAL_MODULE_PATHS environment variable,
+  // separated as in PATH.  This lets environments where modules and
+  // extensions are installed separately from Slicer (e.g. package managers)
+  // make them available without passing command-line arguments.
+  const QString environmentPaths = qEnvironmentVariable("SLICER_ADDITIONAL_MODULE_PATHS");
+  for (const QString& path : environmentPaths.split(QDir::listSeparator(), Qt::SkipEmptyParts))
+  {
+    allAdditionalModulePaths << path;
+  }
   return allAdditionalModulePaths;
 }
 
@@ -502,7 +512,8 @@ void qSlicerCoreCommandOptions::addArguments()
 #else
                     QVariant::StringList,
 #endif
-                    /*no tr*/ "List of additional module path to consider when searching for modules to load.");
+                    /*no tr*/ "List of additional module path to consider when searching for modules to load. "
+                              "Paths listed in the SLICER_ADDITIONAL_MODULE_PATHS environment variable are also considered.");
 
   this->addArgument("modules-to-ignore",
                     "",
