@@ -119,7 +119,11 @@ if(Slicer_USE_PYTHONQT)
   #
   # NOTE: Do NOT use ${PYTHON_EXECUTABLE}; when using our own Python, it is set
   #       to a ctkAppLauncher wrapper, and we don't want that!
-  if(Slicer_USE_SYSTEM_python)
+  if(NOT Slicer_USE_CTKAPPLAUNCHER)
+    # Without a launcher, nothing sets up the environment of "python": use
+    # the interpreter Slicer is built with.
+    set(PYTHON ${PYTHON_EXECUTABLE})
+  elseif(Slicer_USE_SYSTEM_python)
     set(PYTHON python)
   else()
     find_program(PYTHON python
@@ -134,8 +138,13 @@ if(Slicer_USE_PYTHONQT)
     ${Slicer_BINARY_DIR}/bin/slicerExtensionWizard @ONLY
     )
 
+  if(Slicer_USE_CTKAPPLAUNCHER)
+    set(_install_script slicerExtensionWizard-install.sh.in)
+  else()
+    set(_install_script slicerExtensionWizard-install-nolauncher.sh.in)
+  endif()
   configure_file(
-    slicerExtensionWizard-install.sh.in
+    ${_install_script}
     ${CMAKE_CURRENT_BINARY_DIR}/slicerExtensionWizard-install.sh @ONLY
     )
 
