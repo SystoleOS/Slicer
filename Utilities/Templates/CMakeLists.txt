@@ -9,4 +9,6 @@ include(SlicerExtensionTemplatesGenerator)
 # Test LoadableCustomMarkups module.
 # TODO: it would be nicer to instantiate the template so that it has a more
 # descriptive name than the default "TemplateKey".
-add_subdirectory(Modules/LoadableCustomMarkups)
+if(BUILD_TESTING AND Slicer_BUILD_QTLOADABLEMODULES)
+  add_subdirectory(Modules/LoadableCustomMarkups)
+endif()
