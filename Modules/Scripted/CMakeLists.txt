@@ -1,6 +1,7 @@
 set(modules
   CropVolumeSequence
   DataProbe
+  ExtensionWizard
   ImportItkSnapLabel
   PerformanceTests
   SampleData
@@ -11,11 +12,6 @@ set(modules
   VectorToScalarVolume
   WebServer
   )
-if(Slicer_BUILD_EXTENSIONMANAGER_SUPPORT)
-  list(APPEND modules
-    ExtensionWizard
-    )
-endif()
 if(Slicer_USE_NUMPY)
   list(APPEND modules
     Endoscopy

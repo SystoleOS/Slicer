@@ -1189,9 +1189,7 @@ add_subdirectory(Libs)
 add_subdirectory(Base)
 add_subdirectory(Resources)
 add_subdirectory(Utilities/Scripts)
-if(Slicer_BUILD_EXTENSIONMANAGER_SUPPORT)
-  add_subdirectory(Utilities/Scripts/SlicerWizard)
-endif()
+add_subdirectory(Utilities/Scripts/SlicerWizard)
 
 #-----------------------------------------------------------------------------
 # Macro useful to build ModuleLogic, ModuleMRML and ModuleWidgets libraries
@@ -1223,9 +1221,7 @@ add_subdirectory(
 #-----------------------------------------------------------------------------
 # Templates
 #-----------------------------------------------------------------------------
-if(Slicer_BUILD_EXTENSIONMANAGER_SUPPORT)
-  add_subdirectory(Utilities/Templates)
-endif()
+add_subdirectory(Utilities/Templates)
 
 #-----------------------------------------------------------------------------
 set(Slicer_USE_FILE ${Slicer_BINARY_DIR}/UseSlicer.cmake)
