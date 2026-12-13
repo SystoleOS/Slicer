@@ -55,7 +55,8 @@ macro(SlicerMacroConfigureModuleCxxTestDriver)
     set(CMAKE_TESTDRIVER_BEFORE_TESTMAIN "")
     set(CMAKE_TESTDRIVER_AFTER_TESTMAIN "")
 
-    set(EXTRA_INCLUDE "vtkWin32OutputWindow.h\"\n\#include <iostream>\n\#include \"vtkVersionMacros.h")
+    # vtkWin32OutputWindow.h is only installed by VTK on Windows.
+    set(EXTRA_INCLUDE "vtkVersionMacros.h\"\n\#include <iostream>\n\#ifdef _WIN32\n\#include \"vtkWin32OutputWindow.h\"\n\#endif\n\#include \"vtkOutputWindow.h")
 
     if(SLICER_TEST_DRIVER_WITH_VTK_ERROR_OUTPUT_CHECK)
       set(CMAKE_TESTDRIVER_BEFORE_TESTMAIN
