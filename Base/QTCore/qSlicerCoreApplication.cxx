@@ -349,6 +349,16 @@ void qSlicerCoreApplicationPrivate::initializeEnvironmentFromLauncher()
     q->setEnvironmentVariable(key, value);
   }
 
+  // Qt reads QT_PLUGIN_PATH when the application object is created, that is
+  // before the environment settings are applied here.  Without a launcher
+  // setting the environment beforehand, the Qt plugins of the settings (e.g.
+  // the designer plugins of Slicer and CTK, used to load .ui files) would not
+  // be found.
+  for (const QString& path : pathsEnvVars.value("QT_PLUGIN_PATH"))
+  {
+    QCoreApplication::addLibraryPath(path);
+  }
+
 #ifdef Slicer_USE_PYTHONQT
   // Python packages installed by the user (pip install --user, see
   // slicer.packaging.pip_install) go to a directory of this version of the
