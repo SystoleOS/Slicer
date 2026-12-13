@@ -63,8 +63,11 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
 endif()
 if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
   file(GLOB headers "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
+  # itkTestMain.h is included by the tests of command line modules, which
+  # find it in the include directories of SlicerBaseCLI.
   install(
     FILES ${headers} ${CMAKE_CURRENT_BINARY_DIR}/vtkSlicerBaseCLIExport.h
+      ${CMAKE_CURRENT_SOURCE_DIR}/Testing/itkTestMain.h
     DESTINATION include/${PROJECT_NAME} COMPONENT Development)
 endif()
 
