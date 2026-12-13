@@ -1069,6 +1069,12 @@ endif()
 #-----------------------------------------------------------------------------
 find_package(CTK REQUIRED)
 include(${CTK_USE_FILE})
+# Install the Qt plugins of Slicer (e.g. designer plugins, built with CTK
+# macros) with the other Qt plugins of Slicer, where the application looks for
+# them, also when CTK was installed on its own with a directory of its own,
+# kept in CTK_QTPLUGIN_DIR (relative to the CTK installation prefix).
+set(CTK_QTPLUGIN_DIR ${CTK_INSTALL_QTPLUGIN_DIR})
+set(CTK_INSTALL_QTPLUGIN_DIR ${Slicer_INSTALL_QtPlugins_DIR})
 
 #-----------------------------------------------------------------------------
 # Update CMake module path
