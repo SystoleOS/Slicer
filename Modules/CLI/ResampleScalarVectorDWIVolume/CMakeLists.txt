@@ -32,6 +32,14 @@ endif()
 include(${ITK_USE_FILE})
 
 #-----------------------------------------------------------------------------
+# ResampleDTIVolume_SOURCE_DIR is defined when ResampleDTIVolume is configured
+# in the same project; otherwise, e.g. when this module is built on its own
+# against an installed Slicer, use its directory in the source tree.
+if(NOT DEFINED ResampleDTIVolume_SOURCE_DIR)
+  set(ResampleDTIVolume_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../ResampleDTIVolume)
+endif()
+
+#-----------------------------------------------------------------------------
 SEMMacroBuildCLI(
   NAME ${MODULE_NAME}
   LOGO_HEADER ${Slicer_SOURCE_DIR}/Resources/NAMICLogo.h
