@@ -10,6 +10,7 @@ SystoleOS packages Slicer in the [guix-systole](https://github.com/SystoleOS/gui
 |---|---|---|---|
 | [`Systole-patches-5.12.4`](https://github.com/SystoleOS/Slicer/tree/Systole-patches-5.12.4) | `v5.12.4` | `slicer-5.12` (SDK) | `systole/systole/packages/patches/slicer-5.12/` |
 | [`Systole-patches-5.12.4-runtime`](https://github.com/SystoleOS/Slicer/tree/Systole-patches-5.12.4-runtime) | `Systole-patches-5.12.4` | `slicer-5.12` (runtime patches on top of the SDK series) | `systole/systole/packages/patches/slicer-5.12/` |
+| [`Systole-patches-preview`](https://github.com/SystoleOS/Slicer/tree/Systole-patches-preview) | Slicer `main` | `slicer-preview` (rebased onto Slicer main and force-pushed daily by the build hub) | `systole/systole/packages/patches/slicer-preview/` |
 | [`Systole-patches-5.10.0`](https://github.com/SystoleOS/Slicer/tree/Systole-patches-5.10.0) | `v5.10.0` | `slicer-5.10` | `systole/systole/packages/patches/slicer-5.10/` |
 | [`Systole-patches-5.8.1`](https://github.com/SystoleOS/Slicer/tree/Systole-patches-5.8.1) | `v5.8.1` | `slicer-5.8` | `systole/systole/packages/patches/slicer-5.8/` |
 | `guix-systole-<module>-{module,scripted-module,cli}-<version>` | `v5.8.1` / `v5.10.0` | standalone module packages of Slicer 5.8 and 5.10 (`slicer-<module>-5.8`, ...) | `systole/systole/packages/patches/slicer-<version>/<module>/` |
