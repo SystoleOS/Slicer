@@ -370,6 +370,15 @@ set(Slicer_INSTALL_QTLOADABLEMODULES_PYTHON_LIB_DIR "${Slicer_INSTALL_ROOT}${Sli
 set(Slicer_INSTALL_QTLOADABLEMODULES_INCLUDE_DIR "${Slicer_INSTALL_ROOT}${Slicer_BUNDLE_EXTENSIONS_LOCATION}${Slicer_QTLOADABLEMODULES_INCLUDE_DIR}")
 set(Slicer_INSTALL_QTLOADABLEMODULES_SHARE_DIR "${Slicer_INSTALL_ROOT}${Slicer_BUNDLE_EXTENSIONS_LOCATION}${Slicer_QTLOADABLEMODULES_SHARE_DIR}")
 
+# The Qt plugins of the project, such as the designer plugins of its modules
+# built by ctkMacroBuildQtDesignerPlugin, are installed next to the libraries of
+# its modules (e.g. qt-loadable-modules/designer), as they are written in the
+# build tree, instead of in the Qt plugins directory of CTK (CTKConfig.cmake
+# sets CTK_INSTALL_QTPLUGIN_DIR to the one of the CTK installation).  The
+# application adds the module paths to its Qt library paths, so that it finds
+# them in both trees.
+set(CTK_INSTALL_QTPLUGIN_DIR "${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR}")
+
 if(Slicer_USE_PYTHONQT)
   set(Slicer_INSTALL_QTSCRIPTEDMODULES_BIN_DIR "${Slicer_INSTALL_ROOT}${Slicer_BUNDLE_EXTENSIONS_LOCATION}${Slicer_QTSCRIPTEDMODULES_BIN_DIR}")
   set(Slicer_INSTALL_QTSCRIPTEDMODULES_LIB_DIR "${Slicer_INSTALL_ROOT}${Slicer_BUNDLE_EXTENSIONS_LOCATION}${Slicer_QTSCRIPTEDMODULES_LIB_DIR}")
