@@ -21,6 +21,8 @@
 #include "qSlicerApplicationHelper.h"
 
 // Qt includes
+#include <QCoreApplication>
+#include <QDir>
 #include <QFont>
 #include <QtGlobal> // For Q_OS_*, QT_VERSION
 #include <QLabel>
@@ -335,6 +337,19 @@ void qSlicerApplicationHelper::setupModuleFactoryManager(qSlicerModuleFactoryMan
   }
 
   moduleFactoryManager->addSearchPaths(app->toSlicerHomeAbsolutePaths(app->revisionUserSettings()->value("Modules/AdditionalPaths").toStringList()));
+
+  // The Qt plugins of modules built separately from Slicer, such as the
+  // designer plugins with which QUiLoader creates their widgets in .ui files,
+  // are next to the module libraries (e.g. qt-loadable-modules/designer), in
+  // an installation as in a build tree.  Add the module paths to the library
+  // paths of the application, where Qt looks for plugins.
+  for (const QString& path : moduleFactoryManager->searchPaths())
+  {
+    if (QDir(path).exists())
+    {
+      QCoreApplication::addLibraryPath(path);
+    }
+  }
 
   QStringList modulesToAlwaysIgnore = app->revisionUserSettings()->value("Modules/IgnoreModules").toStringList();
   QStringList modulesToTemporarlyIgnore = options->modulesToIgnore();
